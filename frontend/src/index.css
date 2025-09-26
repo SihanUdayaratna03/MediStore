@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Osro Pharmacy Design System - Medical Green, Blue & White Theme */
+
+@layer base {
+  :root {
+    /* Base Colors */
+    --background: 210 20% 98%;
+    --foreground: 200 15% 8%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 8%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 15% 8%;
+
+    /* Primary - Medical Green */
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 160 77% 64%;
+
+    /* Secondary - Clean Blue */
+    --secondary: 200 98% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted Colors */
+    --muted: 210 40% 96%;
+    --muted-foreground: 200 12% 45%;
+
+    /* Accent - Light Green */
+    --accent: 160 77% 64%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Medical Red */
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(200 98% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 15px -3px hsl(var(--primary) / 0.1);
+    --shadow-card: 0 4px 20px -2px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.3);
+    
+    /* Success & Warning */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Pharmacy Alert Colors */
+    --alert-low-stock: 25 95% 53%;
+    --alert-expiry: 0 84% 60%;
+    --alert-success: 142 71% 45%;
+    
+    /* Professional Grays */
+    --gray-50: 210 20% 98%;
+    --gray-100: 210 20% 94%;
+    --gray-200: 210 16% 82%;
+    --gray-300: 210 14% 71%;
+    --gray-400: 210 14% 56%;
+    --gray-500: 210 11% 43%;
+    --gray-600: 210 13% 31%;
+    --gray-700: 210 16% 20%;
+    --gray-800: 210 20% 14%;
+    --gray-900: 210 24% 10%;
+  }
+
+  .dark {
+    --background: 210 24% 10%;
+    --foreground: 210 20% 98%;
+
+    --card: 210 20% 14%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 210 20% 14%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 98% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 16% 20%;
+    --muted-foreground: 210 14% 71%;
+
+    --accent: 160 77% 64%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 16% 20%;
+    --input: 210 16% 20%;
+    --ring: 160 84% 39%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
