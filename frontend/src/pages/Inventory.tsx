@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { 
   Package, 
   Search, 
@@ -35,64 +35,16 @@ export default function Inventory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
 
-  // Sample inventory data
-  const inventory = [
-    {
-      id: "MED001",
-      name: "Paracetamol 500mg",
-      category: "Pain Relief",
-      stock: 150,
-      minStock: 50,
-      price: 25.00,
-      expiry: "2025-06-15",
-      supplier: "PharmaCorp Ltd",
-      status: "in-stock",
-    },
-    {
-      id: "MED002", 
-      name: "Amoxicillin 250mg",
-      category: "Antibiotics",
-      stock: 8,
-      minStock: 20,
-      price: 85.50,
-      expiry: "2025-03-20",
-      supplier: "MediSupply Co",
-      status: "low-stock",
-    },
-    {
-      id: "MED003",
-      name: "Aspirin 100mg",
-      category: "Cardiovascular",
-      stock: 75,
-      minStock: 30,
-      price: 15.75,
-      expiry: "2024-10-05",
-      supplier: "HealthCare Inc",
-      status: "expiring-soon",
-    },
-    {
-      id: "MED004",
-      name: "Vitamin C 1000mg",
-      category: "Vitamins",
-      stock: 0,
-      minStock: 25,
-      price: 45.00,
-      expiry: "2025-12-31",
-      supplier: "VitaPlus Ltd",
-      status: "out-of-stock",
-    },
-    {
-      id: "MED005",
-      name: "Cough Syrup 100ml",
-      category: "Respiratory",
-      stock: 32,
-      minStock: 15,
-      price: 125.00,
-      expiry: "2025-08-12",
-      supplier: "PharmaCorp Ltd",
-      status: "in-stock",
-    },
-  ];
+  // Start with empty inventory
+  const [inventory, setInventory] = useState<any[]>([]);
+
+  // Fetch data from backend later
+  useEffect(() => {
+    fetch("http://localhost:8080/api/inventory") // replace with your endpoint
+      .then((res) => res.json())
+      .then((data) => setInventory(data || []))
+      .catch((err) => console.error("Error fetching inventory:", err));
+  }, []);
 
   const getStatusBadge = (status: string, stock: number, minStock: number) => {
     if (stock === 0) {
@@ -106,19 +58,21 @@ export default function Inventory() {
     }
   };
 
-  const filteredInventory = inventory.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         item.id.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = categoryFilter === "all" || item.category === categoryFilter;
+  const filteredInventory = inventory.filter((item) => {
+    const matchesSearch =
+      item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.id?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      categoryFilter === "all" || item.category === categoryFilter;
     return matchesSearch && matchesCategory;
   });
 
   const stockSummary = {
-    total: inventory.length,
-    inStock: inventory.filter(item => item.stock > item.minStock).length,
-    lowStock: inventory.filter(item => item.stock <= item.minStock && item.stock > 0).length,
-    outOfStock: inventory.filter(item => item.stock === 0).length,
-    expiringSoon: inventory.filter(item => item.status === "expiring-soon").length,
+    total: inventory.length || 0,
+    inStock: inventory.filter((item) => item.stock > item.minStock).length || 0,
+    lowStock: inventory.filter((item) => item.stock <= item.minStock && item.stock > 0).length || 0,
+    outOfStock: inventory.filter((item) => item.stock === 0).length || 0,
+    expiringSoon: inventory.filter((item) => item.status === "expiring-soon").length || 0,
   };
 
   return (
@@ -259,40 +213,52 @@ export default function Inventory() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredInventory.map((item) => (
-                  <TableRow key={item.id} className="hover:bg-muted/30">
-                    <TableCell className="font-medium">{item.id}</TableCell>
-                    <TableCell>
-                      <div>
-                        <p className="font-medium">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">{item.supplier}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell>{item.category}</TableCell>
-                    <TableCell>
-                      <div>
-                        <p className="font-medium">{item.stock}</p>
-                        <p className="text-xs text-muted-foreground">Min: {item.minStock}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell>{item.price.toFixed(2)}</TableCell>
-                    <TableCell>{item.expiry}</TableCell>
-                    <TableCell>{getStatusBadge(item.status, item.stock, item.minStock)}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon">
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
+                {filteredInventory.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={8} className="text-center text-muted-foreground py-6">
+                      No medicines available (0 items)
                     </TableCell>
                   </TableRow>
-                ))}
+                ) : (
+                  filteredInventory.map((item) => (
+                    <TableRow key={item.id} className="hover:bg-muted/30">
+                      <TableCell className="font-medium">{item.id}</TableCell>
+                      <TableCell>
+                        <div>
+                          <p className="font-medium">{item.name}</p>
+                          <p className="text-xs text-muted-foreground">{item.supplier}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>{item.category}</TableCell>
+                      <TableCell>
+                        <div>
+                          <p className="font-medium">{item.stock}</p>
+                          <p className="text-xs text-muted-foreground">Min: {item.minStock}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>{item.price.toFixed(2)}</TableCell>
+                      <TableCell>{item.expiry}</TableCell>
+                      <TableCell>{getStatusBadge(item.status, item.stock, item.minStock)}</TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-2">
+                          <Button variant="ghost" size="icon">
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="icon">
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-destructive hover:text-destructive"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </div>

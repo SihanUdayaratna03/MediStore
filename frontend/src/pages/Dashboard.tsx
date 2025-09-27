@@ -11,6 +11,7 @@ import {
   FileText,
   Heart
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { MetricCard } from "@/components/Dashboard/MetricCard";
 import { AlertCard } from "@/components/Dashboard/AlertCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,107 +20,82 @@ import { Button } from "@/components/ui/button";
 import pharmacyDashboardRef1 from "@/assets/pharmacy-dashboard-ref1.jpg";
 
 export default function Dashboard() {
-  // Sample data - in real app, this would come from API
-  const metrics = [
+  // Default all values to zero
+  const [metrics, setMetrics] = useState<any[]>([
     {
       title: "Today's Sales",
-      value: "LKR 125,430",
-      description: "15 transactions completed",
+      value: "0",
+      description: "0 transactions completed",
       icon: <DollarSign className="h-4 w-4" />,
-      trend: { value: 12, isPositive: true },
-      variant: "success" as const,
+      trend: { value: 0, isPositive: true },
     },
     {
       title: "Total Medicines",
-      value: "1,248",
-      description: "847 in stock, 401 low stock",
+      value: "0",
+      description: "0 in stock, 0 low stock",
       icon: <Package className="h-4 w-4" />,
-      trend: { value: 5, isPositive: false },
+      trend: { value: 0, isPositive: true },
     },
     {
       title: "Active Staff",
-      value: "12",
-      description: "8 on duty, 4 off duty",
+      value: "0",
+      description: "0 on duty, 0 off duty",
       icon: <Users className="h-4 w-4" />,
     },
     {
       title: "Monthly Revenue",
-      value: "LKR 2.8M",
-      description: "Target: LKR 3.2M",
+      value: "0",
+      description: "Target: 0",
       icon: <TrendingUp className="h-4 w-4" />,
-      trend: { value: 8, isPositive: true },
-      variant: "success" as const,
+      trend: { value: 0, isPositive: true },
     },
-  ];
+  ]);
 
-  const alerts = [
+  const [alerts, setAlerts] = useState<any[]>([
     {
       title: "Low Stock Alert",
-      count: 15,
+      count: 0,
       description: "Medicines running low",
       icon: <AlertTriangle className="h-5 w-5" />,
       actionText: "View Low Stock",
       severity: "medium" as const,
-      items: [
-        { name: "Paracetamol 500mg", detail: "5 remaining" },
-        { name: "Amoxicillin 250mg", detail: "3 remaining" },
-        { name: "Ibuprofen 400mg", detail: "8 remaining" },
-      ],
+      items: [],
     },
     {
       title: "Expiry Alert",
-      count: 8,
+      count: 0,
       description: "Medicines expiring soon",
       icon: <Calendar className="h-5 w-5" />,
       actionText: "View Expiring Items",
       severity: "high" as const,
-      items: [
-        { name: "Aspirin 100mg", detail: "Expires in 5 days" },
-        { name: "Vitamin C", detail: "Expires in 10 days" },
-        { name: "Cough Syrup", detail: "Expires in 15 days" },
-      ],
+      items: [],
     },
     {
       title: "Pending Prescriptions",
-      count: 6,
+      count: 0,
       description: "Awaiting approval",
       icon: <FileText className="h-5 w-5" />,
       actionText: "Review Prescriptions",
       severity: "low" as const,
-      items: [
-        { name: "Prescription #PS001", detail: "Dr. Silva" },
-        { name: "Prescription #PS002", detail: "Dr. Fernando" },
-        { name: "Prescription #PS003", detail: "Dr. Perera" },
-      ],
+      items: [],
     },
-  ];
+  ]);
 
-  const recentActivities = [
-    {
-      type: "sale",
-      description: "Sale completed - Invoice #INV001",
-      time: "2 minutes ago",
-      icon: <ShoppingCart className="h-4 w-4 text-success" />,
-    },
-    {
-      type: "prescription",
-      description: "New prescription added by Dr. Silva",
-      time: "15 minutes ago",
-      icon: <FileText className="h-4 w-4 text-secondary" />,
-    },
-    {
-      type: "stock",
-      description: "Stock updated for Paracetamol 500mg",
-      time: "30 minutes ago",
-      icon: <Package className="h-4 w-4 text-warning" />,
-    },
-    {
-      type: "staff",
-      description: "Staff member clocked in - John Doe",
-      time: "1 hour ago",
-      icon: <Clock className="h-4 w-4 text-muted-foreground" />,
-    },
-  ];
+  const [recentActivities, setRecentActivities] = useState<any[]>([]);
+
+  // Fetch real data from backend later
+  useEffect(() => {
+    fetch("http://localhost:8080/api/dashboard") // replace with your API endpoint
+      .then((res) => res.json())
+      .then((data) => {
+        setMetrics(data.metrics || []);
+        setAlerts(data.alerts || []);
+        setRecentActivities(data.recentActivities || []);
+      })
+      .catch((err) => {
+        console.error("Error fetching dashboard data:", err);
+      });
+  }, []);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -168,23 +144,23 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>In Stock</span>
-                  <span className="font-medium">68%</span>
+                  <span className="font-medium">0%</span>
                 </div>
-                <Progress value={68} className="h-2" />
+                <Progress value={0} className="h-2" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>Low Stock</span>
-                  <span className="font-medium text-warning">25%</span>
+                  <span className="font-medium text-warning">0%</span>
                 </div>
-                <Progress value={25} className="h-2" />
+                <Progress value={0} className="h-2" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>Out of Stock</span>
-                  <span className="font-medium text-destructive">7%</span>
+                  <span className="font-medium text-destructive">0%</span>
                 </div>
-                <Progress value={7} className="h-2" />
+                <Progress value={0} className="h-2" />
               </div>
             </CardContent>
           </Card>
@@ -200,24 +176,15 @@ export default function Dashboard() {
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Database</span>
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 bg-success rounded-full animate-pulse" />
-                    <span className="text-xs font-medium text-success">Online</span>
-                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">0</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">API Services</span>
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 bg-success rounded-full animate-pulse" />
-                    <span className="text-xs font-medium text-success">Online</span>
-                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">0</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Backup System</span>
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 bg-success rounded-full animate-pulse" />
-                    <span className="text-xs font-medium text-success">Online</span>
-                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">0</span>
                 </div>
               </div>
             </CardContent>
@@ -237,15 +204,19 @@ export default function Dashboard() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {recentActivities.map((activity, index) => (
-              <div key={index} className="flex items-center gap-4 p-3 rounded-lg border border-border/50 hover:bg-muted/30 transition-colors">
-                <div className="flex-shrink-0">{activity.icon}</div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{activity.description}</p>
-                  <p className="text-xs text-muted-foreground">{activity.time}</p>
+            {recentActivities.length === 0 ? (
+              <p className="text-sm text-muted-foreground">0 recent activities</p>
+            ) : (
+              recentActivities.map((activity, index) => (
+                <div key={index} className="flex items-center gap-4 p-3 rounded-lg border border-border/50 hover:bg-muted/30 transition-colors">
+                  <div className="flex-shrink-0">{activity.icon}</div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground">{activity.description}</p>
+                    <p className="text-xs text-muted-foreground">{activity.time}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </CardContent>
       </Card>

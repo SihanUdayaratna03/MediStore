@@ -39,84 +39,8 @@ export default function Staff() {
   const [searchTerm, setSearchTerm] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("all");
 
-  // Sample staff data
-  const staff = [
-    {
-      id: "ST001",
-      name: "Dr. Nimal Fernando",
-      role: "Lead Pharmacist",
-      department: "Pharmacy",
-      email: "nimal.fernando@medistore.com",
-      phone: "077-123-4567",
-      status: "active",
-      shift: "morning",
-      avatar: "/avatars/staff1.jpg",
-      joinDate: "2020-03-15",
-      lastActive: "2024-09-24 09:30",
-      permissions: ["inventory_manage", "prescriptions_approve", "staff_view"],
-      currentTask: "Reviewing pending prescriptions",
-    },
-    {
-      id: "ST002",
-      name: "Kamani Rajapaksa",
-      role: "Senior Pharmacist",
-      department: "Pharmacy",
-      email: "kamani.rajapaksa@medistore.com",
-      phone: "077-234-5678",
-      status: "active",
-      shift: "evening",
-      avatar: "/avatars/staff2.jpg",
-      joinDate: "2021-07-20",
-      lastActive: "2024-09-24 08:45",
-      permissions: ["inventory_view", "prescriptions_view", "sales"],
-      currentTask: "Managing inventory updates",
-    },
-    {
-      id: "ST003",
-      name: "Ruwan Silva",
-      role: "Pharmacy Assistant",
-      department: "Pharmacy",
-      email: "ruwan.silva@medistore.com",
-      phone: "077-345-6789",
-      status: "on-break",
-      shift: "morning",
-      avatar: "/avatars/staff3.jpg",
-      joinDate: "2022-01-10",
-      lastActive: "2024-09-24 10:15",
-      permissions: ["inventory_view", "sales"],
-      currentTask: "Customer service",
-    },
-    {
-      id: "ST004",
-      name: "Sita Wickramasinghe",
-      role: "Inventory Manager",
-      department: "Operations",
-      email: "sita.wickramasinghe@osro.lk",
-      phone: "077-456-7890",
-      status: "off-duty",
-      shift: "day",
-      avatar: "/avatars/staff4.jpg",
-      joinDate: "2019-11-05",
-      lastActive: "2024-09-23 17:30",
-      permissions: ["inventory_manage", "reports_view", "suppliers"],
-      currentTask: "Stock audit completion",
-    },
-    {
-      id: "ST005",
-      name: "Priyantha Perera",
-      role: "Cashier",
-      department: "Sales",
-      email: "priyantha.perera@osro.lk",
-      phone: "077-567-8901",
-      status: "active",
-      shift: "evening",
-      avatar: "/avatars/staff5.jpg",
-      joinDate: "2023-04-12",
-      lastActive: "2024-09-24 11:00",
-      permissions: ["sales", "customer_service"],
-      currentTask: "Processing customer payments",
-    },
-  ];
+  // 🔹 Empty staff data (no hardcoded values)
+  const staff: any[] = [];
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -147,9 +71,9 @@ export default function Staff() {
   };
 
   const filteredStaff = staff.filter(member => {
-    const matchesSearch = member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         member.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         member.id.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = member.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         member.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         member.id?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesDepartment = departmentFilter === "all" || member.department === departmentFilter;
     return matchesSearch && matchesDepartment;
   });
@@ -161,11 +85,8 @@ export default function Staff() {
     offDuty: staff.filter(s => s.status === "off-duty").length,
   };
 
-  const todaySchedule = [
-    { time: "08:00 - 16:00", staff: "Dr. Nimal Fernando, Ruwan Silva", shift: "Morning Shift" },
-    { time: "16:00 - 00:00", staff: "Kamani Rajapaksa, Priyantha Perera", shift: "Evening Shift" },
-    { time: "00:00 - 08:00", staff: "Night duty staff", shift: "Night Shift" },
-  ];
+  // 🔹 Empty schedule
+  const todaySchedule: any[] = [];
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -274,159 +195,48 @@ export default function Staff() {
           <TabsTrigger value="active">Active ({staffStats.active})</TabsTrigger>
         </TabsList>
 
+        {/* All Staff */}
         <TabsContent value="staff" className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filteredStaff.map((member) => (
-              <Card key={member.id} className="hover:shadow-card transition-all duration-200">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <Avatar className="h-12 w-12">
-                        <AvatarImage src={member.avatar} alt={member.name} />
-                        <AvatarFallback className="bg-primary text-primary-foreground">
-                          {member.name.split(' ').map(n => n[0]).join('')}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <CardTitle className="text-base">{member.name}</CardTitle>
-                        <p className="text-sm text-muted-foreground">{member.role}</p>
-                        <p className="text-xs text-muted-foreground">{member.department}</p>
-                      </div>
-                    </div>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>
-                          <Edit className="mr-2 h-4 w-4" />
-                          Edit Profile
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                          <Calendar className="mr-2 h-4 w-4" />
-                          View Schedule
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive">
-                          Remove Access
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    {getStatusBadge(member.status)}
-                    {getShiftBadge(member.shift)}
-                  </div>
-                  
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <Mail className="h-3 w-3 text-muted-foreground" />
-                      <span className="text-muted-foreground truncate">{member.email}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Phone className="h-3 w-3 text-muted-foreground" />
-                      <span className="text-muted-foreground">{member.phone}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-3 w-3 text-muted-foreground" />
-                      <span className="text-muted-foreground">Last active: {member.lastActive}</span>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t">
-                    <p className="text-sm font-medium text-foreground">Current Task:</p>
-                    <p className="text-xs text-muted-foreground">{member.currentTask}</p>
-                  </div>
-
-                  <div className="flex gap-1 flex-wrap">
-                    {member.permissions.slice(0, 2).map((permission) => (
-                      <Badge key={permission} variant="outline" className="text-xs">
-                        {permission.replace('_', ' ')}
-                      </Badge>
-                    ))}
-                    {member.permissions.length > 2 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{member.permissions.length - 2} more
-                      </Badge>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {filteredStaff.length === 0 ? (
+            <p className="text-muted-foreground text-sm">No staff available.</p>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {filteredStaff.map((member) => (
+                <Card key={member.id}>
+                  <CardHeader>
+                    <CardTitle>{member.name}</CardTitle>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
+        {/* Schedule */}
         <TabsContent value="schedule" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-primary" />
-                Today's Schedule - September 24, 2024
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {todaySchedule.map((schedule, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                    <div>
-                      <h4 className="font-medium">{schedule.shift}</h4>
-                      <p className="text-sm text-muted-foreground">{schedule.time}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-medium">{schedule.staff}</p>
-                    </div>
-                  </div>
+          {todaySchedule.length === 0 ? (
+            <p className="text-muted-foreground text-sm">No schedule available for today.</p>
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle>Today's Schedule</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {todaySchedule.map((schedule, i) => (
+                  <div key={i}>{schedule.shift}</div>
                 ))}
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
+        {/* Active Staff */}
         <TabsContent value="active" className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {staff.filter(member => member.status === "active").map((member) => (
-              <Card key={member.id} className="border-success/30 hover:shadow-card transition-all duration-200">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="relative">
-                        <Avatar className="h-12 w-12">
-                          <AvatarImage src={member.avatar} alt={member.name} />
-                          <AvatarFallback className="bg-primary text-primary-foreground">
-                            {member.name.split(' ').map(n => n[0]).join('')}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="absolute -top-1 -right-1 h-4 w-4 bg-success rounded-full border-2 border-white animate-pulse" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-base">{member.name}</CardTitle>
-                        <p className="text-sm text-muted-foreground">{member.role}</p>
-                        <Badge className="bg-success text-success-foreground mt-1">ACTIVE</Badge>
-                      </div>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-3 w-3 text-success" />
-                      <span className="text-muted-foreground">Active since: {member.lastActive}</span>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-success/20">
-                    <p className="text-sm font-medium text-foreground">Current Task:</p>
-                    <p className="text-xs text-muted-foreground">{member.currentTask}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {staffStats.active === 0 ? (
+            <p className="text-muted-foreground text-sm">No active staff right now.</p>
+          ) : (
+            <div>Active staff cards...</div>
+          )}
         </TabsContent>
       </Tabs>
     </div>

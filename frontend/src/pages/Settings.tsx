@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { 
-  Settings as SettingsIcon, 
+import {
+  Settings as SettingsIcon,
   Building,
   Users,
   Shield,
@@ -13,7 +13,7 @@ import {
   Key,
   Mail,
   Phone,
-  MapPin
+  MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,63 +33,48 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 
 export default function Settings() {
+  // —— Zeroed / empty defaults ——
   const [pharmacyInfo, setPharmacyInfo] = useState({
-    name: "MediStore",
-    address: "123 Main Street, Colombo 07, Sri Lanka",
-    phone: "0771089061",
-    email: "info@medistore.com",
-    licenseNumber: "PH-2024-001",
-    establishedYear: "2019",
-    description: "Leading pharmacy management system providing quality healthcare services",
+    name: "",
+    address: "",
+    phone: "",
+    email: "",
+    licenseNumber: "",
+    establishedYear: "",
+    description: "",
   });
 
   const [notifications, setNotifications] = useState({
-    lowStockAlerts: true,
-    expiryAlerts: true,
-    salesReports: true,
+    lowStockAlerts: false,
+    expiryAlerts: false,
+    salesReports: false,
     staffSchedule: false,
-    systemUpdates: true,
-    emailNotifications: true,
+    systemUpdates: false,
+    emailNotifications: false,
     smsNotifications: false,
   });
 
-  const userRoles = [
-    {
-      id: "admin",
-      name: "Administrator",
-      description: "Full system access and management",
-      permissions: ["all"],
-      userCount: 2,
-      color: "destructive",
-    },
-    {
-      id: "pharmacist",
-      name: "Lead Pharmacist",
-      description: "Prescription management and inventory oversight",
-      permissions: ["prescriptions", "inventory", "reports"],
-      userCount: 3,
-      color: "primary",
-    },
-    {
-      id: "staff",
-      name: "Pharmacy Staff",
-      description: "Daily operations and customer service",
-      permissions: ["sales", "customer_service", "basic_inventory"],
-      userCount: 7,
-      color: "secondary",
-    },
-  ];
+  // If you prefer to keep the rows visible, you can zero-out their values
+  // instead of removing them entirely. Here we keep an empty list.
+  const userRoles: Array<{
+    id: string;
+    name: string;
+    description: string;
+    permissions: string[];
+    userCount: number;
+    color: any;
+  }> = [];
 
   const systemSettings = {
-    autoBackup: true,
-    backupFrequency: "daily",
-    dataRetention: "2-years",
-    timezone: "Asia/Colombo",
-    language: "english",
-    currency: "LKR",
-    taxRate: "18",
-    lowStockThreshold: "20",
-    expiryWarningDays: "90",
+    autoBackup: false,
+    backupFrequency: "", // "hourly" | "daily" | "weekly" when set
+    dataRetention: "", // "1-year" | "2-years" | "5-years" | "indefinite" when set
+    timezone: "",
+    language: "",
+    currency: "",
+    taxRate: "0",
+    lowStockThreshold: "0",
+    expiryWarningDays: "0",
   };
 
   return (
@@ -132,7 +117,7 @@ export default function Settings() {
                     onChange={(e) => setPharmacyInfo({ ...pharmacyInfo, name: e.target.value })}
                   />
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label htmlFor="license-number">License Number</Label>
                   <Input
@@ -168,7 +153,7 @@ export default function Settings() {
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
                   <div className="flex">
@@ -231,45 +216,49 @@ export default function Settings() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {userRoles.map((role) => (
-                  <div key={role.id} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center gap-4">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-medium">{role.name}</h4>
-                          <Badge variant={role.color as any}>{role.userCount} users</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{role.description}</p>
-                        <div className="flex gap-1 mt-2">
-                          {role.permissions.slice(0, 3).map((permission) => (
-                            <Badge key={permission} variant="outline" className="text-xs">
-                              {permission.replace('_', ' ')}
-                            </Badge>
-                          ))}
-                          {role.permissions.length > 3 && (
-                            <Badge variant="outline" className="text-xs">
-                              +{role.permissions.length - 3} more
-                            </Badge>
-                          )}
+                {userRoles.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No roles yet</p>
+                ) : (
+                  userRoles.map((role) => (
+                    <div key={role.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div className="flex items-center gap-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-medium">{role.name}</h4>
+                            <Badge variant={role.color as any}>{role.userCount} users</Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{role.description}</p>
+                          <div className="flex gap-1 mt-2">
+                            {role.permissions.slice(0, 3).map((permission) => (
+                              <Badge key={permission} variant="outline" className="text-xs">
+                                {permission.replace("_", " ")}
+                              </Badge>
+                            ))}
+                            {role.permissions.length > 3 && (
+                              <Badge variant="outline" className="text-xs">
+                                +{role.permissions.length - 3} more
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                       </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm">
+                          <Edit className="h-4 w-4 mr-2" />
+                          Edit Permissions
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Users className="h-4 w-4 mr-2" />
+                          Manage Users
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm">
-                        <Edit className="h-4 w-4 mr-2" />
-                        Edit Permissions
-                      </Button>
-                      <Button variant="outline" size="sm">
-                        <Users className="h-4 w-4 mr-2" />
-                        Manage Users
-                      </Button>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
-              
+
               <Separator className="my-6" />
-              
+
               <div className="flex gap-2">
                 <Button>
                   <Users className="h-4 w-4 mr-2" />
@@ -305,7 +294,7 @@ export default function Settings() {
                   <Switch
                     id="low-stock"
                     checked={notifications.lowStockAlerts}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, lowStockAlerts: checked })
                     }
                   />
@@ -319,7 +308,7 @@ export default function Settings() {
                   <Switch
                     id="expiry"
                     checked={notifications.expiryAlerts}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, expiryAlerts: checked })
                     }
                   />
@@ -333,7 +322,7 @@ export default function Settings() {
                   <Switch
                     id="sales-reports"
                     checked={notifications.salesReports}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, salesReports: checked })
                     }
                   />
@@ -347,7 +336,7 @@ export default function Settings() {
                   <Switch
                     id="staff-schedule"
                     checked={notifications.staffSchedule}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, staffSchedule: checked })
                     }
                   />
@@ -361,7 +350,7 @@ export default function Settings() {
                   <Switch
                     id="system-updates"
                     checked={notifications.systemUpdates}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, systemUpdates: checked })
                     }
                   />
@@ -372,7 +361,7 @@ export default function Settings() {
 
               <div className="space-y-4">
                 <h4 className="font-medium">Notification Channels</h4>
-                
+
                 <div className="flex items-center justify-between">
                   <div>
                     <Label htmlFor="email-notifications">Email Notifications</Label>
@@ -381,7 +370,7 @@ export default function Settings() {
                   <Switch
                     id="email-notifications"
                     checked={notifications.emailNotifications}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, emailNotifications: checked })
                     }
                   />
@@ -395,7 +384,7 @@ export default function Settings() {
                   <Switch
                     id="sms-notifications"
                     checked={notifications.smsNotifications}
-                    onCheckedChange={(checked) => 
+                    onCheckedChange={(checked) =>
                       setNotifications({ ...notifications, smsNotifications: checked })
                     }
                   />
@@ -470,29 +459,17 @@ export default function Settings() {
 
                 <div className="space-y-2">
                   <Label htmlFor="tax-rate">Tax Rate (%)</Label>
-                  <Input
-                    id="tax-rate"
-                    defaultValue={systemSettings.taxRate}
-                    placeholder="18"
-                  />
+                  <Input id="tax-rate" defaultValue={systemSettings.taxRate} placeholder="0" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="low-stock-threshold">Low Stock Threshold</Label>
-                  <Input
-                    id="low-stock-threshold"
-                    defaultValue={systemSettings.lowStockThreshold}
-                    placeholder="20"
-                  />
+                  <Input id="low-stock-threshold" defaultValue={systemSettings.lowStockThreshold} placeholder="0" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="expiry-warning">Expiry Warning (Days)</Label>
-                  <Input
-                    id="expiry-warning"
-                    defaultValue={systemSettings.expiryWarningDays}
-                    placeholder="90"
-                  />
+                  <Input id="expiry-warning" defaultValue={systemSettings.expiryWarningDays} placeholder="0" />
                 </div>
               </div>
 
@@ -500,16 +477,13 @@ export default function Settings() {
 
               <div className="space-y-4">
                 <h4 className="font-medium">Backup & Data Retention</h4>
-                
+
                 <div className="flex items-center justify-between">
                   <div>
                     <Label htmlFor="auto-backup">Automatic Backup</Label>
                     <p className="text-sm text-muted-foreground">Enable automatic data backup</p>
                   </div>
-                  <Switch
-                    id="auto-backup"
-                    defaultChecked={systemSettings.autoBackup}
-                  />
+                  <Switch id="auto-backup" defaultChecked={systemSettings.autoBackup} />
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -609,9 +583,7 @@ export default function Settings() {
                     <h4 className="font-medium">IP Restrictions</h4>
                     <Badge variant="secondary">Not Configured</Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Restrict access to specific IP addresses or ranges
-                  </p>
+                  <p className="text-sm text-muted-foreground">Restrict access to specific IP addresses or ranges</p>
                   <Button variant="outline" size="sm">Configure IPs</Button>
                 </div>
               </div>
@@ -620,7 +592,7 @@ export default function Settings() {
 
               <div className="space-y-4">
                 <h4 className="font-medium">Audit & Logging</h4>
-                
+
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="flex items-center justify-between p-3 border rounded">
                     <div>
